@@ -5,7 +5,7 @@
 | Course | CPE 334, Semester 1/2026, Group Project |
 | Release | `v1.0.0` (tag on `main`, see section 7). The final release for the Final Project Delivery. |
 | Tested commit | `sprint-3` at `4b40df6` (merge of PR #131). No code changed since `d12ecfd` (the last code merge, PR #117, the code of `v1.0.0-rc`): only docs, evidence and the README. The UAT re-test needed no code fix. This release prep PR adds only docs and evidence. |
-| Issues | #RELISSUE (this release), #118 (`v1.0.0-rc` and its UAT re-test), #110 (`sprint-3` and CI), #114 (F-17), #112 (F-18), #116 (F-19), #75 (F-16, already in `v0.3.0-rc`) |
+| Issues | #132 (this release), #118 (`v1.0.0-rc` and its UAT re-test), #110 (`sprint-3` and CI), #114 (F-17), #112 (F-18), #116 (F-19), #75 (F-16, already in `v0.3.0-rc`) |
 | Related documents | `docs/sprints/sprint-3/release-notes-v1-rc.md` (release candidate `v1.0.0-rc`), `docs/sprints/sprint-3/uat-retest-v1-rc.md` (UAT re-test sheet), `docs/sprints/sprint-3/release-notes-rc.md` (`v0.3.0-rc`), `docs/sprints/sprint-3/final-delivery-plan.md`, `docs/sprints/sprint-2/definition-of-done.md` (release checks), `docs/traceability.md`, `docs/labs/lab-05/deployment.md` |
 
 ## Version history
@@ -13,7 +13,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Chanat (drafted with an AI agent) | First draft (Final Delivery plan task P5), written before the release. The tag, release commit, test run on that commit and deploy URL are TODOs for the release on 6 Dec. Awaiting team review. |
-| 0.2 | 2026-12-02 | Jeerasak (drafted with an AI agent) | Release prep (#RELISSUE): tested commit `4b40df6`; section 1 lists every PR since this draft; section 2 and R3 use the run on `4b40df6` (`evidence/release-v1-tests.txt`); R4 passed (`evidence/r04-restart-v1.txt`); section 3 records the `v1.0.0-rc` UAT re-test; section 5 adds the UAT finding; section 4 uses `npm ci` like the README (#131). R5 to R8 and section 7 are filled in after the release. |
+| 0.2 | 2026-12-02 | Jeerasak (drafted with an AI agent) | Release prep (#132): tested commit `4b40df6`; section 1 lists every PR since this draft; section 2 and R3 use the run on `4b40df6` (`evidence/release-v1-tests.txt`); R4 passed (`evidence/r04-restart-v1.txt`); section 3 records the `v1.0.0-rc` UAT re-test; section 5 adds the UAT finding; section 4 uses `npm ci` like the README (#131). R5 to R8 and section 7 are filled in after the release. |
 
 ## 1. What is new since `v0.3.0-rc`
 
@@ -36,7 +36,7 @@ this release is one release PR, `sprint-3` into `main`.
 | `v1.0.0-rc` post-deploy evidence (R7, R8) and RC notes v0.2 | | #118 | #126 | Jeerasak | Chanat |
 | UAT re-test sheet for `v1.0.0-rc` (v0.2 after the review and the findings in #129) | | #118 | #127 | Jeerasak | Chanat |
 | README setup fixes (`npm ci`, page after Run, `CLIENT_DIST`) | | #130 | #131 | Jeerasak | Chanat |
-| This release prep: notes v0.2, release evidence (R2 to R4) | | #RELISSUE | this PR | Jeerasak | Chanat |
+| This release prep: notes v0.2, release evidence (R2 to R4) | | #132 | this PR | Jeerasak | Chanat |
 
 The sync PR (`main` into `sprint-3`) and the release PR are recorded in section 7 and the post-deploy
 evidence, so the tagged tree is the one these notes describe.
