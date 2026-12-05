@@ -1,0 +1,82 @@
+# Final release v1.0.0 post-deploy check (DoD R5, R6, R7, R8, #132)
+# Date: deploy 2026-12-02 21:37-21:43 ICT, tag and R8 2026-12-05 23:15-23:30 ICT
+# Release: PR #135 (sprint-3 2492c8f into main) merged as 2bd9229 by Chanat, tag v1.0.0
+# URL: https://adviseslot-nfnam6jppq-as.a.run.app
+
+## R5 fresh clone (before the merge, reviewer Chanat, review on PR #135)
+Fresh clone of sprint-3 at 2492c8f, 2026-12-02 21:31-21:34 ICT, README steps: docker compose up -d db,
+npm ci in server/client/e2e, 6 migrations, seed "5 users; 15 slots", /api/health and /api/ready up,
+the 4 seed accounts log in and their bookings match the README, client build OK, server 27 files /
+377 passed, Playwright 13 passed, git status clean afterwards. PASS.
+Same code as the accepted v1.0.0-rc: `git diff origin/main origin/sprint-3 -- server client e2e .github
+Dockerfile docker-compose.yml` was empty; only docs, evidence and the README changed (#124, #126, #127,
+#131, #133, #134). Sync PR #134 (main into sprint-3, no file change) made #135 up to date with main.
+
+## R6 review, merge, tag
+PR #135 approved by Chanat 2026-12-02 21:36 ICT, CI test-and-docker green, merged by Chanat 21:37 ICT.
+merge commit: 2bd922947ddce561020705338de3c6126bc6c912
+tag: v1.0.0 (annotated, "Final Delivery release", tag object b5529e7) -> 2bd9229, pushed 2026-12-05 by Jeerasak
+$ git ls-remote origin 'refs/tags/v1.0.0*'
+b5529e7fd4e1df41b3feac5ab98c8e696d19be31	refs/tags/v1.0.0
+2bd922947ddce561020705338de3c6126bc6c912	refs/tags/v1.0.0^{}
+(and v1.0.0-rc -> f567fb7, unchanged)
+
+## R7 GCP deploy: run https://github.com/Chanat-888/AdviseSlot/actions/runs/46904750998 (success, push to main)
+test job: test-and-docker on 2bd9229: server 27 files / 377 passed; E2E 13 passed; deploy workflow self-tests PASS
+image tag: 2bd922947ddce561020705338de3c6126bc6c912
+image digest: sha256:68854cc10aa933ab8fed3e93edab766c915839d9736f1da4056a21a39e6bc2a8
+migrate job: execution adviseslot-migrate-fp9hg completed (no new migration since v1.0.0-rc; then the idempotent seed)
+Cloud Run revision: adviseslot-00009-rzn, 100% of traffic
+smoke test: PASS /api/health, /api/ready, /, /api/slots/bookable, /api/version (login SKIP: smoke credentials not configured)
+No rollback needed (R9 not used).
+
+## R8 post-deploy (logged out, 2026-12-05 23:17 ICT)
+$ curl https://adviseslot-nfnam6jppq-as.a.run.app/api/version
+{"commit":"2bd922947ddce561020705338de3c6126bc6c912"}  HTTP 200
+$ curl https://adviseslot-nfnam6jppq-as.a.run.app/api/ready
+{"status":"ready","db":"up"}  HTTP 200
+$ curl .../api/summary?from=2026-11-30&to=2026-12-11    (logged out, expect 401; F-17)
+{"error":{"code":"UNAUTHENTICATED","message":"You are not logged in."}}  HTTP 401
+$ curl .../api/bookings/history                          (logged out, expect 401; F-18)
+{"error":{"code":"UNAUTHENTICATED","message":"You are not logged in."}}  HTTP 401
+$ curl .../api/notifications                             (logged out, expect 401; F-19)
+{"error":{"code":"UNAUTHENTICATED","message":"You are not logged in."}}  HTTP 401
+Footer on every page: "AdviseSlot version 2bd9229" = /api/version above.
+
+## Sprint 3 paths on the live site (Jeerasak logged in; pages opened and captured by an AI agent)
+Seed users. Screenshots in evidence/post-deploy-v1/, 1920x1080 (browser in full screen), each with the footer 2bd9229.
+
+Student One:
+1-student-bookings-cancelled-by-you.png  My bookings: Passed Wed 25 Nov 10:00 (Advisor Two), Wed 25 Nov 09:00 (Advisor One),
+                                         Tue 17 Nov 13:30 (Advisor Two); 6 Cancelled, each "Cancelled by you" (F-18,
+                                         AC-F18-06): Tue 1 Dec 10:00 (Advisor Two), Mon 30 Nov 14:00 (x2) and 11:00 (x2)
+                                         (Advisor One, from the UAT re-test on 27 Nov), Tue 24 Nov 11:00 (Advisor One, the
+                                         same row as in evidence/post-deploy-v1-rc/). All were made before this deploy.
+2-student-notifications.png              /notifications (F-19): "Late slot: Advisor Two, Thu 3 Dec 2026, 11:00-11:30, This
+                                         slot is no longer available." Created 2026-12-02 18:10 ICT and read 18:11 ICT,
+                                         before the deploy at 21:43 ICT; still there and still read (unreadCount 0).
+3-student-summary-403.png                /summary as a student: "Only advisors have an appointment summary." The date
+                                         fields show the default range 12/05/2026 to 12/11/2026 (today to today + 6, F-17
+                                         contract section 8).
+4-student-history-403.png                /history as a student: "Only advisors have a booking history."
+API in the same session (backend check, not only the UI):
+  GET /api/summary?from=2026-11-30&to=2026-12-11 -> 403 FORBIDDEN_ROLE: Only advisors have an appointment summary.
+  GET /api/bookings/history                      -> 403 FORBIDDEN_ROLE: Only advisors have a booking history.
+
+Advisor One:
+5-advisor-summary.png                    /summary?from=2026-11-16&to=2026-12-11 (F-17): Slots 45, Booked 7, Cancelled 8,
+                                         Open 6; Upcoming: "No upcoming appointments in this range."
+6-advisor-history.png                    /history (F-18): 15 rows, newest first, from Fri 4 Dec 09:00 Student Two Passed down
+                                         to Mon 16 Nov 09:00 Student Two Passed. Tue 24 Nov 11:00 Student One Cancelled
+                                         "Cancelled by Student One" is the same booking that Student One sees as "Cancelled
+                                         by you" in screenshot 1. Two Tue 1 Dec 15:00 rows (Student Three) were cancelled by
+                                         the advisor in the UAT re-test with the reasons "UAT: advisor away" and "." (typed
+                                         as "." by the tester, not a display error).
+                                         Fri 4 Dec 09:00 Student Two was booked 2026-12-02 21:42 ICT by the seed in the
+                                         migrate job (seedDemoBookings books Advisor One's first bookable slot for Student Two when Student
+                                         Two has no upcoming booking).
+API in the same session:
+  GET /api/notifications -> 403 FORBIDDEN_ROLE: Only students have notifications.
+
+# Result: PASS (R5 fresh clone, R6 merge and tag, R7 deploy, R8 version/footer, live F-17, F-18, F-19 paths,
+# earlier data kept after the redeploy, role checks on the backend)
