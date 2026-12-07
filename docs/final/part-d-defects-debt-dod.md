@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 0.1 | 2026-12-07 | Jeerasak (drafted with an AI agent) | First version: defect register, known limitations, technical debt register and Product DoD review on `v1.0.0`. Awaiting team review. |
 | 0.2 | 2026-12-07 | Jeerasak (drafted with an AI agent) | Follow-up to the review of #142: traceability matrix done (#144), so DoD row 13, section 1 and section 6 point to `docs/traceability.md` section 8; row 7 records NFR-07 as partly verified. |
+| 0.3 | 2026-12-07 | Jeerasak (drafted with an AI agent) | DoD row 12 updated to the board count after #141 (review of #145). |
 
 ## 1. Summary
 
@@ -95,7 +96,7 @@ whole product at `v1.0.0`.
 | 9 | Build passes | Met: server, client and Docker image build | `evidence/final-ci-v1.txt` |
 | 10 | Reviewed by the teammate | Met: all 83 merged PRs have an approving review by the other student | GitHub PR list |
 | 11 | Integrated by the reviewer | **Met with one exception:** 82 of 83 merged PRs were merged by the reviewer. #94 (F-16 contract, docs only) was merged by its author after Chanat's approval, 23 Nov | GitHub PR list (merged-by) |
-| 12 | Issue and board current | Met: all 56 board items are in Done; no open Issue | Project board |
+| 12 | Issue and board current | Met: all 58 board items were in Done and no Issue was open on 7 Dec, after #141 closed (later Issues are final-delivery documents) | Project board |
 | 13 | Setup and documents current | Met. README current (#131, checked by Chanat's fresh clone on #135); the traceability matrix has the final results (#144), with known gaps in its section 8. TD-08 lists two stale lines | `README.md`, `docs/traceability.md` section 8 |
 | 14 | Incomplete work disclosed | Met: this document and release notes section 5 | — |
 | 15 | Migration checked | Met: 6 migrations apply cleanly on a new database and on the deployed one | `evidence/f19-migrate-clean.txt`, `evidence/final-ci-v1.txt` |
