@@ -1,0 +1,15 @@
+API outputs, live v1.0.0 (https://adviseslot-nfnam6jppq-as.a.run.app), 2026-12-07.
+Status codes read from the browser's network log; bodies from the matching screenshot.
+
+[Shot 10] Student One (logged in)
+GET /api/summary?from=2026-12-07&to=2026-12-11 -> HTTP 403
+{"error":{"code":"FORBIDDEN_ROLE","message":"Only advisors have an appointment summary."}}
+Booking used for shot 11: id 26 (Student One, Advisor One, Thu 10 Dec 11:30-12:00).
+
+[Shot 11] Advisor Two (logged in), a booking that belongs to Student One and Advisor One
+GET /api/bookings/26 -> HTTP 404
+{"error":{"code":"NOT_FOUND","message":"Booking not found."}}
+
+[Shot 18] Not logged in (right after logout)
+GET /api/bookings/mine -> HTTP 401
+{"error":{"code":"UNAUTHENTICATED","message":"You are not logged in."}}
