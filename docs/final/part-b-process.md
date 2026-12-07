@@ -14,7 +14,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Chanat (drafted with an AI agent) | First draft, before the `v1.0.0-rc` and `v1.0.0` releases. Their rows are TODOs. Section 4 needs both students to confirm their own statement. Awaiting team review. |
-| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4 still needs both students to confirm their own statement. |
+| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4 still needs both students to confirm their own statement. |
 
 Times are Thailand time (ICT, UTC+7). GitHub shows them in UTC. Names: Chanat = Pan (@Chanat-888),
 Jeerasak = Snooker (@ShitheadQuin).
