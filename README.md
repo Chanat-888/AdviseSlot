@@ -1,13 +1,16 @@
 # AdviseSlot
 CPE 334 group project: students book office-hour advising slots with advisors (Theme 1).
 
-Design documents are in `docs/` (SRS, System SDS, decisions, features, traceability).
+Design documents are in `docs/` (SRS, System SDS, decisions, features, traceability). A one-page
+setup summary is `docs/final/part-d-setup.md`; Google Cloud deployment is `docs/labs/lab-05/deployment.md`.
 
 ## Project layout
 
 ```
 client/              React 18 + TypeScript + Vite + Bootstrap 5
 server/              Express 4 + TypeScript + Prisma 5 + Vitest/Supertest
+e2e/                 Playwright end-to-end journey
+deploy/              Google Cloud scripts (release, smoke test) and their offline tests
 docker-compose.yml   Local PostgreSQL 17 for development
 ```
 
