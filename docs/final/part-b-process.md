@@ -14,7 +14,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Chanat (drafted with an AI agent) | First draft, before the `v1.0.0-rc` and `v1.0.0` releases. Their rows are TODOs. Section 4 needs both students to confirm their own statement. Awaiting team review. |
-| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4 still needs both students to confirm their own statement. |
+| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4: Jeerasak's paragraph replaced with the text he confirmed in the review of #151; Chanat's still to confirm. |
 
 Times are Thailand time (ICT, UTC+7). GitHub shows them in UTC. Names: Chanat = Pan (@Chanat-888),
 Jeerasak = Snooker (@ShitheadQuin).
@@ -147,8 +147,8 @@ final-delivery evidence PRs (up to #149).
 
 ## 4. AI-use declaration
 
-**TODO (Chanat and Jeerasak): each of you read and confirm or correct your own paragraph. This
-is a statement in your name.** The wording follows the Deliverable 2 declaration (section E.10)
+**TODO (Chanat): read and confirm or correct your own paragraph. This is a statement in your
+name.** Jeerasak confirmed his on #151. The wording follows the Deliverable 2 declaration (section E.10)
 and covers the whole project.
 
 Facts that are in the repository: `docs/workflow.md` ("AI agents") says agents may draft code,
@@ -169,14 +169,18 @@ posting it. The agent never merged a PR. In Lab 6 it did not enter passwords on 
 and was not a UAT tester. The output of the checks it ran is saved in `evidence/` or shown in this PDF. I am
 responsible for everything I committed or posted.
 
-**Jeerasak. CONFIRM (Jeerasak).** I used an AI agent (Claude Code, model Claude Opus 5.5) to
-draft contracts, tests, code, PR descriptions and review comments, and to collect the GitHub data
-for the Lab 7 metrics. I chose what to build and in what order. I read every change, and I ran the
-server tests, builds and the E2E journey locally before opening or approving a PR. I decided what
-was posted. The agent never merged a PR. It showed me each PR description and review before
-posting. One Issue comment (#75) was posted before I had read its exact text. Version-history rows
-drafted with the agent say so. **TODO (Jeerasak):** add anything for Sprint 3 (F-17, `v1.0.0-rc`,
-`v1.0.0` release) that differs from this.
+**Jeerasak.** I used an AI agent (Claude Code, models Claude Opus 5.5 and Claude Sonnet 5.5) to
+draft contracts, tests, code, evidence files, release notes, documents, PR descriptions and review
+comments, and to collect the GitHub data for the Lab 7 metrics. I chose what to build and in what
+order. For code, I read the changes, and the server tests, builds and E2E journey were run locally,
+by me, before a PR was opened or approved. In the Final Delivery I let the agent do more of the
+work: it ran some of the release, restart, speed and post-deploy checks, operated the pages of the
+deployed site and took the screenshots after I logged in myself, and summarized documentation PRs
+for me; for documentation-only PRs I did not run the tests locally and relied on CI. I decided what
+was posted, and the agent showed me each PR description and review first. Two exceptions: I had not
+finished reading one Issue comment (#75) and posted it by accident, and a one-line fix on #149, after
+a failed check, was pushed before I had read it. The agent never merged a PR. Version-history rows
+drafted with the agent say so. I am responsible for everything I committed or posted.
 
 How we checked AI output:
 
