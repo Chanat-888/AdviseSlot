@@ -1,0 +1,45 @@
+# NFR-10 speed test on the deployed v1.0.0 (TEST-NFR10-01, Final Delivery S4)
+# Date: 2026-12-05, about 23:35-23:40 ICT
+# URL: https://adviseslot-nfnam6jppq-as.a.run.app   /api/version: 2bd922947ddce561020705338de3c6126bc6c912 (tag v1.0.0)
+# Script: scripts/nfr10/nfr10-browser.js, run in Chrome's page context on the deployed site
+# (Jeerasak logged in for each step; the script was run by an AI agent)
+# Step 2 ran the whole script file. Steps 1 and 3 ran the same create() and cleanup() code pasted
+# without the comments, with an extra guard in step 3 that the saved IDs were exactly 1000, 76 to 1075.
+# Test description: docs/sprints/sprint-3/nfr10-speed-test.md
+
+## Before
+Advisor One owns 45 slots, the latest on 2026-12-08. None in the test window 2027-02-28 to 2027-05-14.
+localStorage "nfr10-slot-ids": empty.
+
+## Step 1 create() as Advisor One
+50 x POST /api/slots/batch, one per weekday 2027-03-01 to 2027-05-07, 08:00-18:00 +07:00 (20 slots each)
+created: 1000   errors: none   time: 4 s
+slot IDs: 76 to 1075 (1000 unique IDs, saved in localStorage "nfr10-slot-ids")
+check via GET /api/slots/mine: Advisor One owns 1045 slots; the 1000 test slots are all "Open", none late,
+first start 2027-03-01T01:00Z (08:00 ICT), last start 2027-05-07T10:30Z (17:30 ICT)
+
+## Step 2 measure() as Student One
+50 x GET /api/slots/bookable, one after another, cache: no-store
+started 2026-12-05T16:38:55.388Z, ended 16:39:03.594Z
+every answer HTTP 200; list size 1010 slots (the 1000 test slots + 10 other open slots), about 185 KB of JSON
+time = request sent to JSON body parsed, in the browser (includes the network)
+No warm-up request was left out: all 50 are counted.
+
+times (ms, in request order):
+179.2 162.1 162.2 157.3 156.7 153.0 156.8 167.4 164.4 165.3
+149.3 152.6 160.0 161.5 160.8 146.1 153.2 156.9 151.8 167.5
+155.3 160.1 186.4 170.2 167.7 186.0 163.1 183.0 183.2 180.3
+199.8 152.2 171.2 165.2 166.5 167.1 152.8 168.1 127.9 154.4
+154.3 155.4 123.1 162.8 106.2 157.9 157.6 176.1 154.5 158.6
+
+min 106.2   median 160.4   mean 161.0   p95 186.0 (nearest rank, 48th of 50)   max 199.8   target p95 < 500
+
+## Step 3 cleanup() as Advisor One
+1000 x DELETE /api/slots/:id for the saved IDs 76 to 1075 only (F-13 sets deletedAt)
+check via GET /api/slots/mine afterwards: Advisor One owns 45 slots again; 0 of the IDs 76 to 1075 left.
+localStorage "nfr10-slot-ids" removed by the script (it does this only when no delete failed and none is left).
+/api/version still 2bd9229, /api/ready {"status":"ready","db":"up"} at 23:40 ICT.
+Note: the console call for this step ran longer than the agent's 45 s tool timeout, so the result above
+comes from the follow-up check 20 s later, not from the cleanup call's own return value.
+
+# Result: PASS. p95 186.0 ms < 500 ms with 1,010 slots in the bookable list (1,000 seeded test slots).
