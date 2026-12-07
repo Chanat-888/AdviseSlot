@@ -33,7 +33,7 @@
   "defined in Sprint N contract".
 - Final commit: `v1.0.0` = `main` `2bd9229` (release PR #135), the deployed version. Its CI run ("Deploy demo" 46904750998) passed 404 tests, 0 failed, 0 skipped (`evidence/final-ci-v1.txt`). Later commits on `sprint-3` change only docs, evidence and the NFR-10 script.
 - **Result on `v1.0.0`:** **PASS** = every test in the row passed in that run (manual and deployed checks: the evidence file named in the row). No test failed or was skipped, so no row is FAIL or SKIPPED.
-- Status: **Verified (all parts)** = every sprint's part of the requirement is implemented and tested. **Partly verified** = some of the verification the SRS asks for is missing (named in the row and in section 8). **Verified (Sprint 1)** = implemented and its Sprint 1 tests pass (release evidence in `evidence/`). **Verified (Sprint 2)** = implemented and its Sprint 2 contract tests pass on the release commit (`evidence/release-sprint-2-tests.txt`). **Verified (Sprint 3)** = implemented and its Sprint 3 contract tests pass on the release-candidate commit (`evidence/release-rc-tests.txt`). **Verified (Sprint 1 and 2 parts)** = both sprints' parts pass (in this final version these requirements have no Sprint 3 part). **Verified (Sprint 1 part)** = the same for the Sprint 1 part of a requirement that continues in Sprint 2 or 3. **Planned** = AC and test IDs assigned, not yet implemented. **Allocated** =
+- Status: **Verified (all parts)** = every sprint's part of the requirement is implemented and tested. **Partly verified** = some of the verification the SRS asks for is missing (named in the row and in section 8). **Verified (Sprint 1)** = implemented and its Sprint 1 tests pass (release evidence in `evidence/`). **Verified (Sprint 2)** = implemented and its Sprint 2 contract tests pass on the release commit (`evidence/release-sprint-2-tests.txt`). **Verified (Sprint 3)** = implemented and its Sprint 3 contract tests pass on the release commit (`evidence/release-v1-tests.txt`, and `evidence/final-ci-v1.txt` on `v1.0.0`). **Verified (Sprint 1 and 2 parts)** = both sprints' parts pass (in this final version these requirements have no Sprint 3 part). **Verified (Sprint 1 part)** = the same for the Sprint 1 part of a requirement that continues in Sprint 2 or 3. **Planned** = AC and test IDs assigned, not yet implemented. **Allocated** =
   feature and sprint assigned, AC not yet written. Status is updated at each sprint review. In this final version no row is Planned or Allocated.
 
 ## 2. Matrix
@@ -244,5 +244,5 @@ Known gaps (not failures; none of them changes a test result):
   real clock (F-19 contract v0.3).
 - F-11 (advisor cancel) and F-14 (reschedule) have no E2E step; their test plans had none.
 - The client has no unit tests; the UI is covered by the Playwright journey only.
-- UAT #129 item 4 (low): a student who opens `/schedule` sees the advisor's create form. The server
+- DEF-03 (UAT #129 item 4, Minor, `docs/final/part-d-defects-debt-dod.md`): a student who opens `/schedule` sees the advisor's create form. The server
   refuses the create (403), so no requirement fails; it is left for a later version.
