@@ -13,6 +13,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-12-07 | Jeerasak (drafted with an AI agent) | First version: defect register, known limitations, technical debt register and Product DoD review on `v1.0.0`. Awaiting team review. |
+| 0.2 | 2026-12-07 | Jeerasak (drafted with an AI agent) | Follow-up to the review of #142: traceability matrix done (#144), so DoD row 13, section 1 and section 6 point to `docs/traceability.md` section 8; row 7 records NFR-07 as partly verified. |
 
 ## 1. Summary
 
@@ -23,10 +24,9 @@
   release stays the code the UAT Team accepted.
 - **Independent acceptance:** Team Top 2 re-tested `v1.0.0-rc` (`f567fb7`, the same code as `v1.0.0`)
   and accepted it with conditions that are met (#118).
-- **Product DoD:** every row is met on `v1.0.0` except two, which are open for one more week and
-  listed in section 5: the traceability matrix still shows FR-17 to FR-19 and NFR-10 as "Allocated"
-  (plan task P4, Chanat, 9 Dec), and one PR (#94, a contract) was merged by its author after the
-  teammate's approval.
+- **Product DoD:** every row is met on `v1.0.0` except one, listed in section 5: one PR (#94, a contract) was
+  merged by its author after the teammate's approval. The final verification results and known gaps,
+  including NFR-07 "partly verified", are in `docs/traceability.md` section 8.
 
 ## 2. Defect register
 
@@ -90,13 +90,13 @@ whole product at `v1.0.0`.
 | 4 | Meaningful tests pass | Met: 404 passed, 0 failed, 0 skipped on `2bd9229` | `evidence/final-ci-v1.txt` |
 | 5 | TDD evidence for rule work | Met: red and green runs for each feature and for the #58 fix | `evidence/fNN-red.txt`, `fNN-green.txt`, `lab6-logout-*.txt` |
 | 6 | Access control on the server | Met: 401/403/404 tests; live 403 checks after the deploy | TEST-R01-01; `evidence/post-deploy-v1.txt` (403 `FORBIDDEN_ROLE`) |
-| 7 | Errors use the SDS format | Met for the API (TEST-R02-01). UI message check: see TD-05 for the Sprint 3 messages covered by API tests only | `server/tests/r02.errors.test.ts` |
+| 7 | Errors use the SDS format | Met for the API (TEST-R02-01). UI message check: see TD-05 for the Sprint 3 messages covered by API tests only, so NFR-07 is partly verified (`docs/traceability.md` section 8) | `server/tests/r02.errors.test.ts` |
 | 8 | No secrets | Met: secret scan passes; demo password only in env and GCP Secret Manager | TEST-R03-01 |
 | 9 | Build passes | Met: server, client and Docker image build | `evidence/final-ci-v1.txt` |
 | 10 | Reviewed by the teammate | Met: all 83 merged PRs have an approving review by the other student | GitHub PR list |
 | 11 | Integrated by the reviewer | **Met with one exception:** 82 of 83 merged PRs were merged by the reviewer. #94 (F-16 contract, docs only) was merged by its author after Chanat's approval, 23 Nov | GitHub PR list (merged-by) |
 | 12 | Issue and board current | Met: all 56 board items are in Done; no open Issue | Project board |
-| 13 | Setup and documents current | **Partly.** README current (#131, checked by Chanat's fresh clone on #135). Open: `docs/traceability.md` still shows FR-17 to FR-19 and NFR-10 as "Allocated"; plan task P4 (Chanat, 9 Dec) sets them from the final results. TD-08 lists two stale lines | `README.md`, `docs/traceability.md` |
+| 13 | Setup and documents current | Met. README current (#131, checked by Chanat's fresh clone on #135); the traceability matrix has the final results (#144), with known gaps in its section 8. TD-08 lists two stale lines | `README.md`, `docs/traceability.md` section 8 |
 | 14 | Incomplete work disclosed | Met: this document and release notes section 5 | — |
 | 15 | Migration checked | Met: 6 migrations apply cleanly on a new database and on the deployed one | `evidence/f19-migrate-clean.txt`, `evidence/final-ci-v1.txt` |
 | 16 | R-01 route inventory updated | Met: all four Sprint 3 endpoints answer 401 without a session | TEST-R01-01 |
@@ -108,7 +108,7 @@ whole product at `v1.0.0`.
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| R1 | All features Done | Met (F-01 to F-19); exceptions in section 5.1 rows 11 and 13 | This section |
+| R1 | All features Done | Met (F-01 to F-19); exception in section 5.1 row 11 | This section |
 | R2 | E2E passes on the release commit | Met: 13 passed | `evidence/final-ci-v1.txt` |
 | R3 | Build and tests on the release commit | Met: 404 passed, 0 failed, 0 skipped on `2bd9229` | `evidence/final-ci-v1.txt`, `evidence/release-v1-tests.txt` |
 | R4 | Data survives a restart | Met: a cancelled booking, history, summary, a read notification and a filtered list read the same after a server stop and a database restart | `evidence/r04-restart-v1.txt` |
@@ -130,5 +130,5 @@ Also checked for the Final Delivery, beyond the Sprint 2 DoD:
 
 | Item | Owner | Due |
 |---|---|---|
-| Traceability matrix: FR-17 to FR-19 and NFR-10 from the final results (DoD row 13) | Chanat (P4) | 9 Dec |
+| Done: traceability matrix has the final results (DoD row 13); see `docs/traceability.md` section 8 | Chanat (P4) | Merged 7 Dec (#144) |
 | If the final docs change after `v1.0.0`: a docs-only release (for example `v1.0.1`) so `main` holds the submitted docs, and one more line in `evidence/final-ci-v1.txt` | Jeerasak | before 13 Dec |
