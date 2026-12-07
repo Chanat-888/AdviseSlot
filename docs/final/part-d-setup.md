@@ -34,7 +34,7 @@ No real password or secret is in Git, the image or this document.
 
 | Variable | Used by | Example | When deployed |
 |---|---|---|---|
-| `DATABASE_URL` | server, tests | `postgresql://<user>:<password>@localhost:5433/adviseslot?schema=public` (tests: database `adviseslot_test`) | Secret Manager `adviseslot-database-url` |
+| `DATABASE_URL` | server, tests | `postgresql://adviseslot:adviseslot_dev@localhost:5433/adviseslot?schema=public` (local Docker only; tests: database `adviseslot_test`) | Secret Manager `adviseslot-database-url` |
 | `SEED_DEMO_PASSWORD` | seed, tests (12+ characters) | your own value | Secret Manager `adviseslot-demo-password`, migrate job only |
 | `PORT` | server | `3000` | `3000` |
 | `NODE_ENV` | server | `development`, `test` | `production` |
