@@ -9,7 +9,7 @@ are filled in by the PDF build. `TODO` marks what is not known yet.
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-29 | Chanat (drafted with an AI agent) | Outline only: cover, navigation, Parts A–E, appendices, open items. Awaiting team review. |
-| 0.2 | 2026-12-08 | Chanat (drafted with an AI agent) | (#152) Filled after `v1.0.0` and the final docs (#136 to #151): cover facts, A1 completion table, the two D2 test excerpts, D3 red/green table, D4 UAT results, D7 deploy evidence, includes for Parts A, B, C, D and the appendices. Left: Part E video (B2) and, if it happens, the docs-only release. Awaiting team review. |
+| 0.2 | 2026-12-08 | Chanat (drafted with an AI agent) | (#152) Filled after `v1.0.0` and the final docs (#136 to #151): cover facts, A1 completion table, the two D2 test excerpts, D3 red/green table, D4 UAT results, D7 deploy evidence, includes for Parts A, B, C, D and the appendices. Left: Part E video (B2) and, if it happens, the docs-only release. Review of #153: D4 names DEF-03, the real defect the re-test found. Awaiting team review. |
 
 ## Cover
 
@@ -182,6 +182,10 @@ The totals grow because each run is the whole server suite on that branch.
   09 PASS; UAT-03, 07 PASS with notes; UAT-02 FAIL (low, the sheet's expected text was wrong, #129);
   UAT-10 blocked by the time of day. 2 Dec: UAT-10 PASS. Decision: **Accepted with conditions**
   (#129 triaged), and the condition is met (#118, closed 2 Dec).
+- **Defect found by the re-test:** one real Minor defect, DEF-03 (#129 item 4): a student on
+  `/schedule` sees the advisor's "Create a slot" form; the server refuses the create, so no data
+  changes. It is open in `v1.0.0` and tracked in D5. The other three #129 items were wrong expected
+  results in our sheet (corrected in #127).
 - The sheet is Appendix A6; every finding and its outcome is in D5 section 2.
 
 ### D5. Defect and technical-debt register, D6. Product Definition of Done review
