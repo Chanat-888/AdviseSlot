@@ -5,7 +5,7 @@
 | Course | CPE 334, Semester 1/2026, Group Project, Final Project Delivery |
 | Part | B Engineering process and team evidence (15 points) |
 | Handout wording | "Provide a concise release/history table and two selected Issue/PR chains from different sprints" (3.2); "Selected workflow/history evidence across all three sprints, two reviewed Issue/PR chains, both students' contributions and brief AI-use declaration" (4.1); each chain with "branch, author/reviewer, substantive review, staging integration and release history; preserve IDs and dates" (4.2) |
-| Data as of | 2026-11-26, `sprint-3` at `fd9cdd0` (merge of PR #121), `main` at `87be717` (`v0.3.0-rc`) |
+| Data as of | 2026-12-07, `sprint-3` at `dbdced3` (merge of PR #149), `main` at `2bd9229` (`v1.0.0`) |
 | Plan task | P6 in `docs/sprints/sprint-3/final-delivery-plan.md` |
 | Repository | https://github.com/Chanat-888/AdviseSlot |
 
@@ -14,6 +14,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Chanat (drafted with an AI agent) | First draft, before the `v1.0.0-rc` and `v1.0.0` releases. Their rows are TODOs. Section 4 needs both students to confirm their own statement. Awaiting team review. |
+| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4: both paragraphs confirmed by their authors in the review of #151 (Jeerasak's replaced with his text; Chanat's adds the Final Delivery checks). |
 
 Times are Thailand time (ICT, UTC+7). GitHub shows them in UTC. Names: Chanat = Pan (@Chanat-888),
 Jeerasak = Snooker (@ShitheadQuin).
@@ -24,7 +25,9 @@ How we work (`docs/workflow.md`): every change is an Issue, a work branch from `
 reviewed and merged by the teammate, then one release PR from `sprint-N` into `main`. The
 `sprint-N` branch is where features are integrated before a release. Every release on `main` since
 Lab 5 is deployed to Google Cloud Run by the "Deploy demo" workflow (`.github/workflows/deploy.yml`).
-Its smoke test checks that `/api/version` returns the released commit.
+Its smoke test checks that `/api/version` returns the released commit. One PR broke the
+"teammate merges" rule: #94 (F-16 contract, docs only) was merged by its author, Jeerasak, after
+Chanat's approval on 23 Nov. All other 87 merged PRs were merged by the reviewer.
 
 | Release | Date (merge to `main`) | `main` commit | Release PR (author → reviewer/merger) | Contents | Tests before release | Deploy and evidence |
 |---|---|---|---|---|---|---|
@@ -34,10 +37,10 @@ Its smoke test checks that `/api/version` returns the released commit.
 | (no tag) Lab 6 fix release | 2026-11-20 19:49 | `c4dc3b4` | #65 (Chanat → Jeerasak), after sync PR #64 | Fix for UAT defect #63 / #58 (Logout after a second login, PR #59, TDD red `c50ec5a`, green `51490ea`) | `evidence/lab6-logout-red.txt`, `evidence/lab6-logout-green.txt` | Deploy run 44739029326, revision `adviseslot-00005-4tw`, re-tested by Team Top 2 on 2026-11-22. `docs/labs/lab-06/part-d-resolution-retest.md` |
 | `v0.2.0-sprint-2` | 2026-11-23 18:51 | `198a1ea` | #90 (Chanat → Jeerasak) | Sprint 2: F-10 to F-15, Lab 7 BR-07 change (#67, D-31) | `evidence/release-sprint-2-tests.txt`, `evidence/r04-restart-sprint-2.txt` | Deploy run 45168953657, revision `adviseslot-00006-vg4`. Post-deploy check PR #91, `evidence/post-deploy-sprint-2.txt`. Notes: `docs/sprints/sprint-2/release-notes.md` |
 | `v0.3.0-rc` | 2026-11-24 13:49 | `87be717` | #105 (Chanat → Jeerasak), Issue #102 | Deliverable 2 release candidate: F-01 to F-16 | `evidence/release-rc-tests.txt`, `evidence/r04-restart-rc.txt` | Deploy run 45343279800, revision `adviseslot-00007-6l4`. Post-deploy check PR #107, `evidence/post-deploy-rc.txt`. Notes: `docs/sprints/sprint-3/release-notes-rc.md`. Assessed in Deliverable 2 |
-| `v1.0.0-rc` | **TODO (Jeerasak, plan S6, 4 Dec)** | **TODO** | **TODO** release PR, Issue #118 | Final release candidate: F-01 to F-19 (tested commit `sprint-3` `d12ecfd`) | `evidence/release-v1-rc-tests.txt` (server 377 passed, E2E 13 passed, 0 failed, 0 skipped), `evidence/r04-restart-v1-rc.txt`. Notes PR #119 | **TODO:** deploy run, revision, post-deploy evidence, Team Top 2 UAT re-test record |
-| `v1.0.0` | **TODO (Jeerasak, plan S3, 6 Dec)** | **TODO** | **TODO** | Final release: F-01 to F-19, plus any fixes from the `v1.0.0-rc` re-test | **TODO:** final test and CI run (plan S5) | **TODO:** deploy run, revision, post-deploy check, data still there after a redeploy. Notes: `docs/sprints/sprint-3/release-notes.md` |
+| `v1.0.0-rc` | 2026-11-26 23:23 (tagged 23:40) | `f567fb7` | #122 (Jeerasak → Chanat), Issue #118 | Final release candidate: F-01 to F-19 (tested commit `sprint-3` `d12ecfd`) | `evidence/release-v1-rc-tests.txt` (server 377 passed, E2E 13 passed, 0 failed, 0 skipped), `evidence/r04-restart-v1-rc.txt`, R5 fresh clone by Chanat on #122. Notes PR #119 | Deploy run 45858377155, revision `adviseslot-00008-8cj`. Post-deploy check PR #126, `evidence/post-deploy-v1-rc.txt`. UAT re-test by Moe Thauk Ko (Team Top 2): UAT-01 to UAT-09 on 27 Nov, UAT-10 on 2 Dec, all ten run, "Accepted with conditions", conditions met (#118, sheet #127). Notes: `docs/sprints/sprint-3/release-notes-v1-rc.md` |
+| `v1.0.0` | 2026-12-02 21:37 (tagged 2026-12-05 23:15) | `2bd9229` | #135 (Jeerasak → Chanat), Issue #132 | Final release: F-01 to F-19. Same code as `v1.0.0-rc`; only docs, evidence and the README changed (#124 to #134) | `evidence/release-v1-tests.txt`, `evidence/r04-restart-v1.txt`, R5 fresh clone by Chanat on #135. Final CI: 404 passed, 0 failed, 0 skipped (`evidence/final-ci-v1.txt`, #140) | Deploy run 46904750998, revision `adviseslot-00009-rzn`. Post-deploy check PR #136, `evidence/post-deploy-v1.txt` (data from before the deploy still there). NFR-10 measured on it (#138). Notes: `docs/sprints/sprint-3/release-notes.md` |
 
-Tags `v0.1.0-sprint-1` and `v0.3.0-rc` were created by Jeerasak, `v0.1.1-uat` and
+Tags `v0.1.0-sprint-1`, `v0.3.0-rc`, `v1.0.0-rc` and `v1.0.0` were created by Jeerasak, `v0.1.1-uat` and
 `v0.2.0-sprint-2` by Chanat. The repository has tags but no GitHub "Release" pages.
 
 Branch history across the three sprints:
@@ -46,7 +49,7 @@ Branch history across the three sprints:
 |---|---|---|---|
 | Sprint 1 (with Lab 5 and Lab 6) | `sprint-1` | 33 PRs (#1 to #66, including 1 Dependabot PR and 3 sync PRs) | #32, #52, #57, #65 |
 | Sprint 2 (with Lab 7 and Deliverable 2) | `sprint-2` | 26 PRs (#76 to #109, including 2 sync PRs) | #90, #105 |
-| Sprint 3 (Final Delivery) | `sprint-3` (from `sprint-2`, #111) | 6 PRs so far (#111 to #121) | **TODO:** `v1.0.0-rc`, `v1.0.0` |
+| Sprint 3 (Final Delivery) | `sprint-3` (from `sprint-2`, #111) | 21 PRs (#111 to #149, including 2 sync PRs) | #122, #135 |
 
 ## 2. Two Issue → branch → PR → review → merge chains
 
@@ -92,24 +95,25 @@ merged first, then the failing tests, then the code, then the teammate's review 
 | Approval | #113 | Jeerasak | 2026-11-26 16:00 | Ran it locally: Vitest 340/340 and the server build on `4757b9b` (no server change after it), Playwright 11/11 on `aa72d73` |
 | Merge into `sprint-3` | `7cd8487` | Merged by Jeerasak (reviewer) | 2026-11-26 16:00 | Push CI on `7cd8487` passed (run 45788003105) |
 | Integration | `sprint-3` `d12ecfd` | | 2026-11-26 | Tested together with F-17 and F-19 for `v1.0.0-rc`: server 377 passed, E2E 13 passed. CI run 45802912186, `evidence/release-v1-rc-tests.txt`, notes PR #119 |
-| Release | **TODO** `v1.0.0-rc`, then `v1.0.0` | Jeerasak (plan S6, S3) | **TODO** | **TODO:** release PR, `main` commit, tag, deploy run, revision, post-deploy check |
+| Release | #122 → `v1.0.0-rc` = `f567fb7`, then #135 → `v1.0.0` = `2bd9229` | Jeerasak → Chanat | 2026-11-26 23:23; 2026-12-02 21:37 | `7cd8487` is in both tags (`git merge-base --is-ancestor`). Deploy runs 45858377155 (`adviseslot-00008-8cj`) and 46904750998 (`adviseslot-00009-rzn`); F-18 checked live in the post-deploy checks #126 and #136 |
 
 ## 3. Contribution table
 
 ### 3.1 How we counted
 
-All counts come from GitHub with `gh` on 2026-11-26, before the `v1.0.0-rc` and `v1.0.0`
-releases.
+All counts come from GitHub with `gh` on 2026-12-07, after the `v1.0.0` release and the
+final-delivery evidence PRs (up to #149).
 
 - **PRs:** `gh pr list --state all --limit 200 --json number,author,baseRefName,headRefName,mergedBy,reviews`.
-  The repository has 72 PRs: 71 merged, 1 closed without merging (#40, a demo that a failing
+  The repository has 89 PRs: 88 merged, 1 closed without merging (#40, a demo that a failing
   check blocks a merge), 0 open. Each PR is counted once, by its author. "Release" means a PR
   into `main`. "Sync" means a PR that only merges one branch into another (#48, #56, #64, #97,
-  #106). Everything else is "work". The sprint is the PR's base branch.
+  #106, #125, #134). A PR stacked on another work branch (#2, #47) counts in the sprint of
+  that branch. Everything else is "work". The sprint is the PR's base branch.
 - **Reviews:** a merged PR counts as reviewed by a person if that person left at least one review
   on it and is not its author. Inline comments come from `gh api repos/Chanat-888/AdviseSlot/pulls/comments`.
   Comments on the teammate's PR and replies on your own PR are counted apart.
-- **Issues:** `gh issue list --state all --json author,assignees`. 49 Issues. 4 are assigned to
+- **Issues:** `gh issue list --state all --json author,assignees`. 60 Issues. 4 are assigned to
   both of us (#15, #54, #67, #68).
 - **Commits:** `git log --no-merges origin/main origin/sprint-3`, by author name. Merge commits
   are left out because they only record who pressed Merge, and that is already counted from
@@ -121,34 +125,30 @@ releases.
 
 | Measure | Chanat (@Chanat-888) | Jeerasak (@ShitheadQuin) |
 |---|---|---|
-| Work PRs authored, Sprint 1 / 2 / 3 | 19 / 14 / 3 = 36 | 10 / 10 / 3 = 23 |
-| Release PRs authored | 5 (#52, #57, #65, #90, #105) | 1 (#32) |
-| Sync PRs authored | 4 (#56, #64, #97, #106) | 1 (#48) |
-| Teammate's PRs reviewed | 25 of 25 | 45 of 45 (plus Dependabot #53) |
-| "Changes requested" reviews | 4 (#21, #43, #100, #101) | 4 (#28, #38, #55, #61) |
+| Work PRs authored, Sprint 1 / 2 / 3 | 19 / 14 / 5 = 38 | 10 / 10 / 14 = 34 |
+| Release PRs authored | 5 (#52, #57, #65, #90, #105) | 3 (#32, #122, #135) |
+| Sync PRs authored | 4 (#56, #64, #97, #106) | 3 (#48, #125, #134) |
+| Teammate's PRs reviewed | 40 of 40 | 47 of 47 (plus Dependabot #53) |
+| "Changes requested" reviews | 5 (#21, #43, #100, #101, #127) | 4 (#28, #38, #55, #61) |
 | Inline review comments on the teammate's PRs | 12 | 37 |
 | Inline replies on own PRs | 22 | 9 |
-| PRs merged | 24 (all of them Jeerasak's) | 47 (45 of Chanat's, Dependabot #53, and his own #94 after Chanat's approval) |
-| Issues assigned (4 of them shared) | 29 | 23 |
-| Issues opened | 38 | 10 (and 1, #63, by the Lab 6 partner team) |
-| Non-merge commits on `main` and `sprint-3` | 102 | 68 |
-| Tags created | `v0.1.1-uat`, `v0.2.0-sprint-2` | `v0.1.0-sprint-1`, `v0.3.0-rc` |
+| PRs merged | 39 (all of Jeerasak's except #94) | 49 (47 of Chanat's, Dependabot #53, and his own #94 after Chanat's approval) |
+| Issues assigned (4 of them shared) | 31 | 30 |
+| Issues opened | 40 | 17 (and 3 by testers from Team Top 2: #63, #128, #129) |
+| Non-merge commits on `main` and `sprint-3` | 107 | 82 |
+| Tags created | `v0.1.1-uat`, `v0.2.0-sprint-2` | `v0.1.0-sprint-1`, `v0.3.0-rc`, `v1.0.0-rc`, `v1.0.0` |
 
 ### 3.3 What each of us did
 
 | Student | Contribution (PR numbers) |
 |---|---|
-| Chanat Dachkhumhang, 67070503409, @Chanat-888 | **Specs:** baseline decisions, SRS and System SDS (#1), feature list and traceability (#2), Sprint 1 plan and contracts F-01 to F-03 (#18), team workflow (#19), Sprint 2 contracts F-10, F-11, F-14 (#76), Lab 7 BR-07 contract (#80), Sprint 2 DoD (#83), Sprint 3 contracts F-18, F-19 (#93), Final Delivery plan (#109), final SRS, features, SDS, F-16 to F-19 contracts and `v1.0.0` notes draft (#121). **Code, test-first:** F-01 (#22), F-02/F-03 (#23), F-06/F-07 (#26), Playwright E2E (#24, #28), F-10 (#84), F-11 (#86), F-14 (#88), Lab 7 BR-07 change (#82), F-18 (#113), F-19 with the Notification table (#117). **Lab 5/6:** cloud-ready config (#34), CI (#38), deploy workflow (#46), version footer (#51), deployment doc (#55), Lab 6 UAT docs and results (#61, #62, #66), fix for UAT defect #63 (#59). **Releases:** release PRs #52, #57, #65, #90, #105, sync PRs, release evidence (#30, #89, #91, #103). Built the Deliverable 1 and 2 PDFs. Reviewed and merged all of Jeerasak's PRs except #94 |
-| Jeerasak Phisawong, 67070503461, @ShitheadQuin | **Specs:** contracts F-04 to F-09 (#21), F-12, F-13, F-15 with SDS v0.7 and D-28 to D-30 (#77), F-16 (#94), F-17 with D-33 (#100). **Code, test-first:** project skeleton (#3), seed data (#20), F-04/F-05 (#25), F-08/F-09 with the full E2E journey (#27), R-01 to R-04 checks (#29), F-13 (#81), F-15 (#85), F-12 with the shared `parseId` (#87), F-16 (#98), F-17 (#115). **Lab 5/7:** Dockerfile (#36), first GCP deploy and Workload Identity Federation (#43, #47, #48), Lab 7 metrics (#101), CI on every push (#104), CI on `sprint-3` (#111). **Releases:** Sprint 1 release prep and release PR (#31, #32), `v0.1.0-sprint-1` and `v0.3.0-rc` tags, post-deploy check of the release candidate on the live site (#107), `v1.0.0-rc` notes and RC evidence (#119). Reviewed and merged all of Chanat's PRs, with the R5 fresh-clone check on the release PRs (#90, #105) |
-
-**TODO (both, after 6 Dec):** run the counts again after the `v1.0.0` release and add plan
-tasks S3 to S9 and P4, P7.
+| Chanat Dachkhumhang, 67070503409, @Chanat-888 | **Specs:** baseline decisions, SRS and System SDS (#1), feature list and traceability (#2), Sprint 1 plan and contracts F-01 to F-03 (#18), team workflow (#19), Sprint 2 contracts F-10, F-11, F-14 (#76), Lab 7 BR-07 contract (#80), Sprint 2 DoD (#83), Sprint 3 contracts F-18, F-19 (#93), Final Delivery plan (#109), final SRS, features, SDS, F-16 to F-19 contracts and `v1.0.0` notes draft (#121), final traceability matrix (#144), this Part B (#124). **Code, test-first:** F-01 (#22), F-02/F-03 (#23), F-06/F-07 (#26), Playwright E2E (#24, #28), F-10 (#84), F-11 (#86), F-14 (#88), Lab 7 BR-07 change (#82), F-18 (#113), F-19 with the Notification table (#117). **Lab 5/6:** cloud-ready config (#34), CI (#38), deploy workflow (#46), version footer (#51), deployment doc (#55), Lab 6 UAT docs and results (#61, #62, #66), fix for UAT defect #63 (#59). **Releases:** release PRs #52, #57, #65, #90, #105, sync PRs, release evidence (#30, #89, #91, #103). R5 fresh-clone check on the final release PRs (#122, #135). Built the Deliverable 1 and 2 PDFs. Reviewed and merged all of Jeerasak's PRs except #94 |
+| Jeerasak Phisawong, 67070503461, @ShitheadQuin | **Specs:** contracts F-04 to F-09 (#21), F-12, F-13, F-15 with SDS v0.7 and D-28 to D-30 (#77), F-16 (#94), F-17 with D-33 (#100). **Code, test-first:** project skeleton (#3), seed data (#20), F-04/F-05 (#25), F-08/F-09 with the full E2E journey (#27), R-01 to R-04 checks (#29), F-13 (#81), F-15 (#85), F-12 with the shared `parseId` (#87), F-16 (#98), F-17 (#115). **Lab 5/7:** Dockerfile (#36), first GCP deploy and Workload Identity Federation (#43, #47, #48), Lab 7 metrics (#101), CI on every push (#104), CI on `sprint-3` (#111). **Releases:** Sprint 1 release prep and release PR (#31, #32), `v0.1.0-sprint-1` and `v0.3.0-rc` tags, post-deploy check of the release candidate on the live site (#107), `v1.0.0-rc` notes and RC evidence (#119), release PRs #122 and #135 with the `v1.0.0-rc` and `v1.0.0` tags, sync PRs #125 and #134, RC post-deploy check (#126), UAT re-test sheet (#127), README fixes (#131), `v1.0.0` notes and evidence (#133), `v1.0.0` post-deploy check (#136). **Final Delivery evidence:** NFR-10 speed test (#138), final CI record (#140), Part D defects, debt and DoD review (#142, #145), Part A demos (#147), setup summary (#149). Reviewed and merged all of Chanat's PRs, with the R5 fresh-clone check on the release PRs (#90, #105) |
 
 ## 4. AI-use declaration
 
-**TODO (Chanat and Jeerasak): each of you read and confirm or correct your own paragraph. This
-is a statement in your name.** The wording follows the Deliverable 2 declaration (section E.10)
-and covers the whole project.
+Each of us confirmed our own paragraph in the review of #151. The wording follows the
+Deliverable 2 declaration (section E.10) and covers the whole project.
 
 Facts that are in the repository: `docs/workflow.md` ("AI agents") says agents may draft code,
 docs and reviews, the person who commits is responsible for it, agents do not merge PRs, and
@@ -157,25 +157,31 @@ agent drafted says "(drafted with an AI agent)". The Product DoD (`docs/sprints/
 counts only test output, commit IDs, PR links and screenshots as evidence. An AI agent's
 statement does not count.
 
-**Chanat. CONFIRM (Chanat).** I used Claude Code (Anthropic's AI coding agent, model Claude Opus
+**Chanat.** I used Claude Code (Anthropic's AI coding agent, model Claude Opus
 5.5, with Claude Sonnet 5.5 for some delegated sessions) in all three sprints. It drafted
 contracts, tests, code, evidence files, release notes, PR descriptions and review comments. It ran
 the test, restart and post-deploy checks, ran the local dry-run of our Lab 6 UAT cases, and wrote
-the build scripts for the Deliverable 1 and Deliverable 2 PDFs. I decided what to build and
+the build scripts for the Deliverable 1 and Deliverable 2 PDFs. In the Final Delivery it also ran
+the R5 fresh-clone checks and checked Jeerasak's evidence PRs against GitHub and the live site
+before I approved them. I decided what to build and
 in what order. I read each draft and asked for changes where it was wrong or unclear. I gave the
 go-ahead for every commit, push, PR and GitHub comment, and the agent showed me each text before
 posting it. The agent never merged a PR. In Lab 6 it did not enter passwords on the deployed site
 and was not a UAT tester. The output of the checks it ran is saved in `evidence/` or shown in this PDF. I am
 responsible for everything I committed or posted.
 
-**Jeerasak. CONFIRM (Jeerasak).** I used an AI agent (Claude Code, model Claude Opus 5.5) to
-draft contracts, tests, code, PR descriptions and review comments, and to collect the GitHub data
-for the Lab 7 metrics. I chose what to build and in what order. I read every change, and I ran the
-server tests, builds and the E2E journey locally before opening or approving a PR. I decided what
-was posted. The agent never merged a PR. It showed me each PR description and review before
-posting. One Issue comment (#75) was posted before I had read its exact text. Version-history rows
-drafted with the agent say so. **TODO (Jeerasak):** add anything for Sprint 3 (F-17, `v1.0.0-rc`,
-`v1.0.0` release) that differs from this.
+**Jeerasak.** I used an AI agent (Claude Code, models Claude Opus 5.5 and Claude Sonnet 5.5) to
+draft contracts, tests, code, evidence files, release notes, documents, PR descriptions and review
+comments, and to collect the GitHub data for the Lab 7 metrics. I chose what to build and in what
+order. For code, I read the changes, and the server tests, builds and E2E journey were run locally,
+by me, before a PR was opened or approved. In the Final Delivery I let the agent do more of the
+work: it ran some of the release, restart, speed and post-deploy checks, operated the pages of the
+deployed site and took the screenshots after I logged in myself, and summarized documentation PRs
+for me; for documentation-only PRs I did not run the tests locally and relied on CI. I decided what
+was posted, and the agent showed me each PR description and review first. Two exceptions: I had not
+finished reading one Issue comment (#75) and posted it by accident, and a one-line fix on #149, after
+a failed check, was pushed before I had read it. The agent never merged a PR. Version-history rows
+drafted with the agent say so. I am responsible for everything I committed or posted.
 
 How we checked AI output:
 
@@ -184,4 +190,4 @@ How we checked AI output:
 - New behavior starts with a failing test that is saved in `evidence/` before the code, so a test
   written by an agent is shown to fail before it is trusted.
 - CI (`test-and-docker`) runs on every PR and push. The deploy smoke test checks the running commit.
-- The Lab 6 UAT was done by people from another team (Team Top 2), not by an agent. The `v1.0.0-rc` re-test is done by testers from another team (Team Top 2 in Lab 6); their names are added after the re-test.
+- The Lab 6 UAT was done by people from another team (Team Top 2), not by an agent. The `v1.0.0-rc` re-test was done by Moe Thauk Ko (Team Top 2), not by an agent (#118).
