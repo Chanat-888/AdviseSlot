@@ -14,7 +14,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Chanat (drafted with an AI agent) | First draft, before the `v1.0.0-rc` and `v1.0.0` releases. Their rows are TODOs. Section 4 needs both students to confirm their own statement. Awaiting team review. |
-| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4: Jeerasak's paragraph replaced with the text he confirmed in the review of #151; Chanat's still to confirm. |
+| 0.2 | 2026-12-07 | Chanat (drafted with an AI agent) | Final version after `v1.0.0` (plan task P6, #150): `v1.0.0-rc` and `v1.0.0` rows, Sprint 3 branch history, chain B release steps, contribution counts recounted on 7 Dec, final-delivery tasks added to section 3.3, the one author-merged PR (#94) stated, UAT re-test tester named. Section 4: both paragraphs confirmed by their authors in the review of #151 (Jeerasak's replaced with his text; Chanat's adds the Final Delivery checks). |
 
 Times are Thailand time (ICT, UTC+7). GitHub shows them in UTC. Names: Chanat = Pan (@Chanat-888),
 Jeerasak = Snooker (@ShitheadQuin).
@@ -147,9 +147,8 @@ final-delivery evidence PRs (up to #149).
 
 ## 4. AI-use declaration
 
-**TODO (Chanat): read and confirm or correct your own paragraph. This is a statement in your
-name.** Jeerasak confirmed his on #151. The wording follows the Deliverable 2 declaration (section E.10)
-and covers the whole project.
+Each of us confirmed our own paragraph in the review of #151. The wording follows the
+Deliverable 2 declaration (section E.10) and covers the whole project.
 
 Facts that are in the repository: `docs/workflow.md` ("AI agents") says agents may draft code,
 docs and reviews, the person who commits is responsible for it, agents do not merge PRs, and
@@ -158,11 +157,13 @@ agent drafted says "(drafted with an AI agent)". The Product DoD (`docs/sprints/
 counts only test output, commit IDs, PR links and screenshots as evidence. An AI agent's
 statement does not count.
 
-**Chanat. CONFIRM (Chanat).** I used Claude Code (Anthropic's AI coding agent, model Claude Opus
+**Chanat.** I used Claude Code (Anthropic's AI coding agent, model Claude Opus
 5.5, with Claude Sonnet 5.5 for some delegated sessions) in all three sprints. It drafted
 contracts, tests, code, evidence files, release notes, PR descriptions and review comments. It ran
 the test, restart and post-deploy checks, ran the local dry-run of our Lab 6 UAT cases, and wrote
-the build scripts for the Deliverable 1 and Deliverable 2 PDFs. I decided what to build and
+the build scripts for the Deliverable 1 and Deliverable 2 PDFs. In the Final Delivery it also ran
+the R5 fresh-clone checks and checked Jeerasak's evidence PRs against GitHub and the live site
+before I approved them. I decided what to build and
 in what order. I read each draft and asked for changes where it was wrong or unclear. I gave the
 go-ahead for every commit, push, PR and GitHub comment, and the agent showed me each text before
 posting it. The agent never merged a PR. In Lab 6 it did not enter passwords on the deployed site
