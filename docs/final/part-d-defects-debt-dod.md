@@ -15,6 +15,7 @@
 | 0.1 | 2026-12-07 | Jeerasak (drafted with an AI agent) | First version: defect register, known limitations, technical debt register and Product DoD review on `v1.0.0`. Awaiting team review. |
 | 0.2 | 2026-12-07 | Jeerasak (drafted with an AI agent) | Follow-up to the review of #142: traceability matrix done (#144), so DoD row 13, section 1 and section 6 point to `docs/traceability.md` section 8; row 7 records NFR-07 as partly verified. |
 | 0.3 | 2026-12-07 | Jeerasak (drafted with an AI agent) | DoD row 12 updated to the board count after #141 (review of #145). |
+| 0.4 | 2026-12-08 | Jeerasak (drafted with an AI agent) | DoD rows 10, 11 and 18 recounted up to #149, the same cut-off as Part B v0.2 (#151): 88 merged PRs, all approved by the other student, 87 merged by the reviewer, 67 with a green `test-and-docker` run (the same 21 without one). |
 
 ## 1. Summary
 
@@ -94,15 +95,15 @@ whole product at `v1.0.0`.
 | 7 | Errors use the SDS format | Met for the API (TEST-R02-01). UI message check: see TD-05 for the Sprint 3 messages covered by API tests only, so NFR-07 is partly verified (`docs/traceability.md` section 8) | `server/tests/r02.errors.test.ts` |
 | 8 | No secrets | Met: secret scan passes; demo password only in env and GCP Secret Manager | TEST-R03-01 |
 | 9 | Build passes | Met: server, client and Docker image build | `evidence/final-ci-v1.txt` |
-| 10 | Reviewed by the teammate | Met: all 83 merged PRs have an approving review by the other student | GitHub PR list |
-| 11 | Integrated by the reviewer | **Met with one exception:** 82 of 83 merged PRs were merged by the reviewer. #94 (F-16 contract, docs only) was merged by its author after Chanat's approval, 23 Nov | GitHub PR list (merged-by) |
+| 10 | Reviewed by the teammate | Met: all 88 merged PRs up to #149 have an approving review by the other student | GitHub PR list |
+| 11 | Integrated by the reviewer | **Met with one exception:** 87 of the 88 merged PRs up to #149 were merged by the reviewer. #94 (F-16 contract, docs only) was merged by its author after Chanat's approval, 23 Nov | GitHub PR list (merged-by) |
 | 12 | Issue and board current | Met: all 58 board items were in Done and no Issue was open on 7 Dec, after #141 closed (later Issues are final-delivery documents) | Project board |
 | 13 | Setup and documents current | Met. README current (#131, checked by Chanat's fresh clone on #135); the traceability matrix has the final results (#144), with known gaps in its section 8. TD-08 lists two stale lines | `README.md`, `docs/traceability.md` section 8 |
 | 14 | Incomplete work disclosed | Met: this document and release notes section 5 | — |
 | 15 | Migration checked | Met: 6 migrations apply cleanly on a new database and on the deployed one | `evidence/f19-migrate-clean.txt`, `evidence/final-ci-v1.txt` |
 | 16 | R-01 route inventory updated | Met: all four Sprint 3 endpoints answer 401 without a session | TEST-R01-01 |
 | 17 | Lock order student then slot | Met: race tests for booking, cancel, reschedule, create and delete | `server/tests/bookings.*.test.ts`, `slots.create.test.ts`, `slots.delete.test.ts` (TEST-F13-07) |
-| 18 | CI green on the PR | Met since CI was added in Lab 5 (#38, 12 Nov): 62 merged PRs have a green `test-and-docker` run. The 21 without one are #1 to #36 (before CI existed) and #47, a Lab 5 deploy-script PR stacked on another feature branch, which CI did not run on; its scripts were then tested in that branch's PR | GitHub checks |
+| 18 | CI green on the PR | Met since CI was added in Lab 5 (#38, 12 Nov): 67 of the 88 merged PRs up to #149 have a green `test-and-docker` run. The 21 without one are #1 to #36 (before CI existed) and #47, a Lab 5 deploy-script PR stacked on another feature branch, which CI did not run on; its scripts were then tested in that branch's PR | GitHub checks |
 | 19 | E2E kept current | Met for every step the contracts plan (13 steps); see TD-05 for the paths with no step | `e2e/tests/journey.spec.ts` |
 
 ### 5.2 Release rows (`v1.0.0`)
