@@ -4,13 +4,14 @@ Source of the one PDF we submit on LEB2 (plan task P7). Each heading is a handou
 Content that already has its own file is not copied: a line `<!-- include: path -->` marks where the
 PDF build puts that whole file, and the line above it names the file so it can be read here too.
 `<!-- excerpt: path lines -->` puts those lines of the file at `v1.0.0` into the PDF. Page numbers
-are filled in by the PDF build. `TODO` marks what is not known yet.
+are filled in by the PDF build, and so is `(PDF commit)`, the commit the PDF is built from.
 
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-29 | Chanat (drafted with an AI agent) | Outline only: cover, navigation, Parts A–E, appendices, open items. Awaiting team review. |
 | 0.2 | 2026-12-08 | Chanat (drafted with an AI agent) | (#152) Filled after `v1.0.0` and the final docs (#136 to #151): cover facts, A1 completion table, the two D2 test excerpts, D3 red/green table, D4 UAT results, D7 deploy evidence, includes for Parts A, B, C, D and the appendices. Left: Part E video (B2) and, if it happens, the docs-only release. Review of #153: D4 names DEF-03, the real defect the re-test found. Awaiting team review. |
 | 0.3 | 2026-12-10 | Chanat (drafted with an AI agent) | Part E filled from the recorded video (B2): title, link, release and timestamp index; cover video link. Awaiting team review. |
+| 1.0 | 2026-12-10 | Chanat (drafted with an AI agent) | (#159) Final: cover names the `sprint-3` commit of the submitted documents (no docs-only release, so the deployed version stays `2bd9229`), Part E points to the known limitations (review of #158), open items removed. |
 
 ## Cover
 
@@ -22,7 +23,7 @@ are filled in by the PDF build. `TODO` marks what is not known yet.
 | Theme / context | 1. Appointment and Scheduling System: office-hour advising appointments between students and advisors |
 | Repository | https://github.com/Chanat-888/AdviseSlot |
 | Submitted release | Tag `v1.0.0` = `main` `2bd9229` (release PR #135, merged 2 Dec 2026, tagged 5 Dec 2026) |
-| Final documents | `sprint-3` after `v1.0.0` (docs and evidence only; no code change). TODO(v1.0.1): tag of the docs-only release, if we make one |
+| Final documents | `sprint-3` at `(PDF commit)`: the documents and evidence added after `v1.0.0`, with no code change. No docs-only release was made, because a release into `main` would redeploy the app and change the deployed version shown in the demos |
 | Deployed URL | https://adviseslot-nfnam6jppq-as.a.run.app |
 | Deployed version | `GET /api/version` = `2bd922947ddce561020705338de3c6126bc6c912`; Cloud Run revision `adviseslot-00009-rzn`, deploy run 46904750998 |
 | Demo video | https://youtu.be/a8E4-EZ1IUs (unlisted, anyone with the link can view; Part E) |
@@ -234,6 +235,8 @@ Both students on camera together for the whole video, recorded on 10 Dec 2026 on
 | 3:39 | Access restriction | A student calls `GET /api/summary` directly: 403 `FORBIDDEN_ROLE` |
 | 4:03 | Closing | Completion |
 
+The known limitations are listed in D5 (Part D register, section 3), with DEF-03 in section 2.
+
 ## Appendices
 
 | ID | Document | File |
@@ -256,14 +259,3 @@ Both students on camera together for the whole video, recorded on 10 Dec 2026 on
 <!-- include: docs/sprints/sprint-3/release-notes.md -->
 <!-- include: docs/sprints/sprint-3/uat-retest-v1-rc.md -->
 <!-- include: docs/workflow.md -->
-
-## Open items
-
-| TODO | Owner row | Waits for |
-|---|---|---|
-| Docs-only release tag on the cover, if made | Jeerasak (Part D section 6) | final docs merged |
-| Build the PDF, read it against the handout checklist | P7, B3 | items above |
-| Submit on LEB2 | B4 | by 13 Dec 23:59 |
-
-Note: the handout says the video is "at most 10 minutes" in section 2 but "Maximum 4 minutes" in
-3.5. We keep to 4 minutes, which meets both.
