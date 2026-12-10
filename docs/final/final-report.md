@@ -10,6 +10,7 @@ are filled in by the PDF build. `TODO` marks what is not known yet.
 |---|---|---|---|
 | 0.1 | 2026-11-29 | Chanat (drafted with an AI agent) | Outline only: cover, navigation, Parts A–E, appendices, open items. Awaiting team review. |
 | 0.2 | 2026-12-08 | Chanat (drafted with an AI agent) | (#152) Filled after `v1.0.0` and the final docs (#136 to #151): cover facts, A1 completion table, the two D2 test excerpts, D3 red/green table, D4 UAT results, D7 deploy evidence, includes for Parts A, B, C, D and the appendices. Left: Part E video (B2) and, if it happens, the docs-only release. Review of #153: D4 names DEF-03, the real defect the re-test found. Awaiting team review. |
+| 0.3 | 2026-12-10 | Chanat (drafted with an AI agent) | Part E filled from the recorded video (B2): title, link, release and timestamp index; cover video link. Awaiting team review. |
 
 ## Cover
 
@@ -24,7 +25,7 @@ are filled in by the PDF build. `TODO` marks what is not known yet.
 | Final documents | `sprint-3` after `v1.0.0` (docs and evidence only; no code change). TODO(v1.0.1): tag of the docs-only release, if we make one |
 | Deployed URL | https://adviseslot-nfnam6jppq-as.a.run.app |
 | Deployed version | `GET /api/version` = `2bd922947ddce561020705338de3c6126bc6c912`; Cloud Run revision `adviseslot-00009-rzn`, deploy run 46904750998 |
-| Demo video | TODO(B2): YouTube link (unlisted, anyone with the link can view) |
+| Demo video | https://youtu.be/a8E4-EZ1IUs (unlisted, anyone with the link can view; Part E) |
 
 Sources: names and IDs from `docs/srs.md`; release and deploy facts from `evidence/post-deploy-v1.txt`.
 
@@ -214,19 +215,24 @@ test, migrate and seed, deploy. No secret values.
 
 ## Part E: Demo video (10)
 
-Both students on camera together, at most 4 minutes (B2).
+Both students on camera together for the whole video, recorded on 10 Dec 2026 on the live site
+(B2). Length 4:08.
 
 | Item | Value |
 |---|---|
-| Title | TODO(B2) |
-| YouTube link (unlisted) | TODO(B2) |
-| Release shown | `v1.0.0` = `2bd9229` on https://adviseslot-nfnam6jppq-as.a.run.app |
+| Title | Software Engineer Final Project Video Submission |
+| YouTube link (unlisted) | https://youtu.be/a8E4-EZ1IUs |
+| Release shown | `v1.0.0` = `2bd9229` on https://adviseslot-nfnam6jppq-as.a.run.app (version in the page footer) |
 
-| Time | Segment |
-|---|---|
-| TODO(B2) | Introduction: team, theme, version |
-| TODO(B2) | Product demo: major journeys, saved result, rule rejection |
-| TODO(B2) | Closing: completion and known limitations |
+| Time | Segment | Shows |
+|---|---|---|
+| 0:00 | Introduction | Team, theme, final version |
+| 0:28 | Advisor: create slots | F-15 batch of three slots; a second 09:00 slot rejected as an overlap (BR-04) |
+| 1:28 | Student: book | F-16 filter, F-07 booking; a second booking with the same advisor rejected (BR-07, D-31); the booking still there after a reload |
+| 2:29 | Advisor: cancel | The booked slot seen by the advisor (F-05); F-11 cancel with a reason |
+| 3:06 | Student and advisor: results | The student sees who cancelled and why (F-18); the advisor's appointment summary (F-17) at 3:15 |
+| 3:39 | Access restriction | A student calls `GET /api/summary` directly: 403 `FORBIDDEN_ROLE` |
+| 4:03 | Closing | Completion |
 
 ## Appendices
 
@@ -255,7 +261,6 @@ Both students on camera together, at most 4 minutes (B2).
 
 | TODO | Owner row | Waits for |
 |---|---|---|
-| Part E title, link and timestamps | B2 | recording |
 | Docs-only release tag on the cover, if made | Jeerasak (Part D section 6) | final docs merged |
 | Build the PDF, read it against the handout checklist | P7, B3 | items above |
 | Submit on LEB2 | B4 | by 13 Dec 23:59 |
