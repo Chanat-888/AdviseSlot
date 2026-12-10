@@ -16,6 +16,7 @@
 | 0.2 | 2026-12-07 | Jeerasak (drafted with an AI agent) | Follow-up to the review of #142: traceability matrix done (#144), so DoD row 13, section 1 and section 6 point to `docs/traceability.md` section 8; row 7 records NFR-07 as partly verified. |
 | 0.3 | 2026-12-07 | Jeerasak (drafted with an AI agent) | DoD row 12 updated to the board count after #141 (review of #145). |
 | 0.4 | 2026-12-08 | Jeerasak (drafted with an AI agent) | DoD rows 10, 11 and 18 recounted up to #149, the same cut-off as Part B v0.2 (#151): 88 merged PRs, all approved by the other student, 87 merged by the reviewer, 67 with a green `test-and-docker` run (the same 21 without one). |
+| 0.5 | 2026-12-10 | Jeerasak (drafted with an AI agent) | Section 6: the docs-only release row marked as decided, not made (#159, #160): the deployed version stays `2bd9229`. |
 
 ## 1. Summary
 
@@ -133,4 +134,4 @@ Also checked for the Final Delivery, beyond the Sprint 2 DoD:
 | Item | Owner | Due |
 |---|---|---|
 | Done: traceability matrix has the final results (DoD row 13); see `docs/traceability.md` section 8 | Chanat (P4) | Merged 7 Dec (#144) |
-| If the final docs change after `v1.0.0`: a docs-only release (for example `v1.0.1`) so `main` holds the submitted docs, and one more line in `evidence/final-ci-v1.txt` | Jeerasak | before 13 Dec |
+| Decided, not made: a docs-only release (for example `v1.0.1`) for the documents added after `v1.0.0`. A push to `main` runs the deploy workflow, so the deployed version would move away from `2bd9229`, the version shown in the demos, the video and D7. The submitted documents are `sprint-3` at the commit named on the PDF cover. After `v1.0.0` only docs, evidence, the README and the NFR-10 script changed (no change in `server`, `client`, `e2e`, `deploy`, `.github` or the Dockerfile) | Jeerasak, Chanat | Decided 10 Dec (#159, #160) |
